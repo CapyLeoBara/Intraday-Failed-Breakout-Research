@@ -32,7 +32,7 @@ As impressive as the it already is, the strategy could be further improved by id
 
 ### 1. Construction of the Noise Area
 
-As its name suggests, the noise area represents typicl price movement throughout the day that is noisy and unpredictabble. Whenever price moves beyond this area, it is treated as a signal, that unusual buying or selling activity is present. The strategy will go long when price moves above the upper boundary of the noise area and go short when price moves below the lower boundary.
+As its name suggests, the noise area represents typical price movement throughout the day that is noisy and unpredictabble. Whenever price moves beyond this area, it is treated as a signal, that unusual buying or selling activity is present. The strategy will go long when price moves above the upper boundary of the noise area and go short when price moves below the lower boundary.
 Unlike conventional volatility bands, the noise boundaries account for the time-dependent nature of intraday volatility.
 
 #### 1.1 Historical Absolute Returns
