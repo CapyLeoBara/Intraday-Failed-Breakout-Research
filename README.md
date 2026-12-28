@@ -5,7 +5,7 @@ Status: Ongoing research
 This project investigates the predictive power of intraday price action in predicting failed breakouts in equity markets. 
 
 
-Overview 
+## Overview 
 The project attempts to answer the question whether intraday price action contains predictive information of future returns in equity markets.
 It is also a follow up research project to the paper from Swiss Finance Institute.
 
