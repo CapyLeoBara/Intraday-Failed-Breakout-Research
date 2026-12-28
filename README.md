@@ -1,4 +1,7 @@
-# Intraday-Failed-Breakout-Research
+# Statistical Analysis of Intraday Failed Breakouts
+Author Leo Liu
+Status: Ongoing research
+
 This project investigates the predictive power of intraday price action in predicting failed breakouts in equity markets. 
 
 
