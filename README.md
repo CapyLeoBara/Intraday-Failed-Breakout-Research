@@ -60,11 +60,8 @@ $$
 \left|\frac{P_{d-i,t}}{O_{d-i}}-1\right|
 $$
 
-Despite the notation, $\sigma_{d,t}$ represents a mean absolute return rather than a standard deviation.
-
-For example, the expected price movement at 10:00 AM is calculated using the absolute returns between 9:30 AM and 10:00 AM over the preceding 14 trading sessions.
-
-This approach accounts for intraday volatility seasonality without incorporating information from the current trading day's price movements.
+Note that $\sigma_{d,t}$ represents a mean absolute return, not standard deviation.
+Unlike a constant volatility band, this approach accounts for the intraday seasonality of volatility.
 
 #### 1.3 Upper and Lower Noise Boundaries
 
