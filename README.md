@@ -9,7 +9,7 @@ Overview
 The project attempts to answer the question whether intraday price action contains predictive information of future returns in equity markets.
 It is also a follow up research project to the paper from Swiss Finance Institute.
 
-"Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)"
+[Beat the Market: An Effective Intraday Momentum Strategy for S&P 500 ETF (SPY)](https://ssrn.com/abstract=4824172) by Carlo Zarattini, Andrew Aziz, and Andrea Barbon
 
 Throughout this project we will develop a systematic framework for identifying breakout events, mathematically define price action predictors and study their distributional differences.
 Particular attention will be given to velocity, accerleration, and the effect of intraday volatility normalization.
