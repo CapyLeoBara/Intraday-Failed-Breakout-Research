@@ -17,7 +17,7 @@ Particular attention will be given to velocity, accerleration, and the effect of
 The Model development methodology involves ideas from distributional analysis, classification, backtesting, out of sample validation.
 
 
-Introduction
+## Introduction
 
 One of the assumptions of the efficient market hypothesis is that information is quickly reflected in the price of assets, however this does not hold in equity markets for a few reasons;
 first, market participants are rarely makes the most rational decisions(FOMO is real). Second, the accessibility of information differs across participants. Third, the rate at which information is acted upon differs between institutional investors and retail investors. 
