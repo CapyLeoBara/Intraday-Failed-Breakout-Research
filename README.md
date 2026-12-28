@@ -44,7 +44,7 @@ Let:
 - $P_{d,t}$ denote the price at time $t$ on trading day $d$.
 - $C_{d-1}$ denote the previous trading day's closing price.
 
-For each of the preceding 14 trading days, calculate the absolute return from the opening price to time $t$:
+For each of the preceding 14 trading days, find the absolute return from the opening price to time $t$:
 
 $$
 r_{d-i,t} = \left|\frac{P_{d-i,t}}{O_{d-i}}-1\right|,
@@ -85,13 +85,9 @@ $$
 \mathcal{N}_{d,t} = [LB_{d,t},UB_{d,t}]
 $$
 
-Price movements within this interval are interpreted as ordinary market fluctuations, whereas movements outside the interval are treated as potential momentum signals.
+### 2. Trading Signals
 
-The boundaries are time-dependent and are recalculated for each minute of the trading session.
-
-### 2. Identification of Breakout Events
-
-Trading signals are evaluated at 30-minute intervals during regular market hours, beginning at 10:00 AM and ending at 3:30 PM Eastern Time.
+Trading signals are evaluated on 30-minute intervals during regular market hours, beginning at 10:00 AM and ending at 3:30 PM Eastern Time.
 
 The directional breakout signal is defined as:
 
@@ -112,11 +108,14 @@ The corresponding trading signals are interpreted as follows:
 | -1 | Price falls below the lower boundary | Short momentum signal |
 | 0 | Price remains within the Noise Area | No new entry signal |
 
-An upward breakout suggests that buying pressure may be sufficiently strong to generate directional continuation. Conversely, a downward breakout suggests potentially persistent selling pressure.
+The strategy goes long when price exceeds the upper boundary and goes short when price falls below the lower boundary.
+When price moves outside the zone, we will regard it as a "breakout".
 
-The underlying hypothesis is that price movements exceeding historically expected intraday fluctuations may contain information about subsequent directional price movements.
+However, not all breakout events result in sustained momentum, some breakouts could simply be noise, some breakouts could have diminishing momentum which would result in price reverting after a short time. 
+So what could explain a false breakout?
 
-However, not all breakout events result in sustained momentum. This limitation motivates the present research, which investigates whether the statistical characteristics of price dynamics preceding a breakout can distinguish successful breakouts from failed breakouts.
+## Definitions and indicators
+
 
 
 
