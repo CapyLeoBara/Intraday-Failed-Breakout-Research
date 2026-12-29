@@ -79,7 +79,7 @@ $$
 LB_{d,t} = \min(O_d,C_{d-1})(1-\sigma_{d,t})
 $$
 
-The Noise Area at time $t$ is therefore defined as:
+The Noise Area at time $t$ is defined as:
 
 $$
 \mathcal{N}_{d,t} = [LB_{d,t},UB_{d,t}]
