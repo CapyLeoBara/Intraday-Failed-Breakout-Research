@@ -100,7 +100,6 @@ S_{d,t} =
 \end{cases}
 $$
 
-The corresponding trading signals are interpreted as follows:
 
 | Signal | Condition | Interpretation |
 |--------|-----------|----------------|
@@ -111,11 +110,39 @@ The corresponding trading signals are interpreted as follows:
 The strategy goes long when price exceeds the upper boundary and goes short when price falls below the lower boundary.
 When price moves outside the zone, we will regard it as a "breakout".
 
-However, not all breakout events result in sustained momentum, some breakouts could simply be noise, some breakouts could have diminishing momentum which would result in price reverting after a short time. 
+The issue is that not all breakout events result in sustained momentum, some breakouts could simply be noise, some breakouts could have diminishing momentum which would result in price reverting after a short time. 
 So what could explain a false breakout?
 
 ## Definitions and indicators
+## Breakout Definition
 
+The breakout definition follows the intraday momentum strategy proposed
+by Zarattini, Aziz and Barbon (SSRN 4824172).
+
+### Noise Area
+
+For each minute of the trading session, the expected absolute price
+movement from the opening price is estimated using the previous 14
+trading sessions.
+
+The upper and lower noise boundaries are constructed using this
+historical movement estimate, the current session's opening price,
+and the previous session's closing price.
+
+### Entry Conditions
+
+The strategy evaluates breakout conditions every 30 minutes between
+10:00 AM and 3:30 PM Eastern Time.
+
+- Long breakout: price closes above the upper noise boundary.
+- Short breakout: price closes below the lower noise boundary.
+- No breakout signal: price remains within the noise area.
+
+Execution occurs at the next one-minute candle's opening price.
+
+A fresh crossing of the noise boundary is not required. Consequently,
+the sample includes both initial breakout entries and subsequent
+re-entries after a previous position has been closed.
 
 
 
