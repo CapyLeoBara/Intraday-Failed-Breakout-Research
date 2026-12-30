@@ -48,7 +48,7 @@ one-minute candle's open, accounting for slippage.
 
 Any open positions will be closed by the end of day.
 
-### 2. A simple yet effective definition for a failed breakout
+### 2. Definition of a failed breakout
 
 We define a failed breakout when both conditions are true
 
