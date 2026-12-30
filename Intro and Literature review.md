@@ -28,7 +28,7 @@ The paper demonstrates this effect through an momentum strategy that generated a
 As impressive as the it already is, the strategy could be further improved by identifying false breakouts in advance and this is our goal.
 
 
-## Overview of the paper's strategy
+## First off, an overview of the paper's strategy
 
 ### 1. Construction of the Noise Area
 
