@@ -60,7 +60,7 @@ The binary response variable is therefore defined as:
 $$
 Y_i =
 \begin{cases}
-1, & \text{if } \text{StoppedOut}_i = 1
+1, & \text{if } \text{StoppedOut or EOD exit}_i = 1
 \text{ and } \text{NetPnL}_i < 0 \\
 0, & \text{otherwise}
 \end{cases}
