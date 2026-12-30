@@ -112,7 +112,7 @@ When price moves outside the zone, we will regard it as a "breakout".
 The authors of the paper tried three variations of the strategy, and by employing dynamic sizing and a variety of exit conditions the strategy ultimately achieved a 1985% return over 16 years.
 <img width="767" height="620" alt="image" src="https://github.com/user-attachments/assets/f6a0b4c9-2a27-4c0c-9e43-88eec6dd792c" />
 
-### Next, View the Examples folder and observe the existence of false signals and what characteristic might filter those out.
+### Next, view the Examples folder and observe the existence of false signals and what characteristic might filter those out.
 
 
 
