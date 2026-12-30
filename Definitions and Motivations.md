@@ -1,4 +1,4 @@
-### Assuming you have opened up the "Examples" folder and looked inside it
+## Assuming you have opened up the "Examples" folder and looked inside it
 As you can already see, the strategy is being held back by trading every break outside of the zone, and this can be problematic because true signals are rare and many are false signals.
 
 The goal is to build a logistic regression model with the appropriate predictors whose purpose is to predict the probability of a failed breakout which in turn will decide whether or not the trade is taken.
