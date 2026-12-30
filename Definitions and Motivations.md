@@ -52,7 +52,7 @@ Any open positions will be closed by the end of day.
 
 We define a failed breakout when both conditions are true
 
-1. The position is stopped out.
+1. The position is stopped out or closed by end of day.
 2. The realized net P&L is negative before transaction costs.
 
 The binary response variable is therefore defined as:
@@ -70,7 +70,7 @@ $$
 |---|---|---|
 | Stop-out | Negative | Yes |
 | Stop-out | Zero or positive | No |
-| End-of-day exit | Negative | No |
+| End-of-day exit | Negative | Yes |
 | End-of-day exit | Zero or positive | No |
 
 
