@@ -4,12 +4,58 @@ As you can already see, the strategy is being held back by trading every break o
 The goal is to build a logistic regression model with the appropriate predictors whose purpose is to predict the probability of a failed breakout which in turn will decide whether or not the trade is taken.
 
 ## Definition of a Failed Breakout
+First we need to discuss how a trade is stopped out under the paper's strategy
 
-A breakout is classified as failed if the trade is stopped out
-under the original strategy's exit rules and realizes a negative
-net P&L after transaction costs.
+### 1. Stop-Out Condition
 
-more specifically
+Let:
+
+- $P_t$ denote the closing price at time $t$.
+- $UB_t$ denote the upper noise boundary.
+- $LB_t$ denote the lower noise boundary.
+- $VWAP_t$ denote the cumulative intraday volume-weighted average price.
+
+For a long position, the dynamic stop level is:
+
+$$
+S_t^{long} = \max(UB_t, VWAP_t)
+$$
+
+The position is stopped out if:
+
+$$
+P_t < S_t^{long}
+$$
+
+For a short position, the dynamic stop level is:
+
+$$
+S_t^{short} = \min(LB_t, VWAP_t)
+$$
+
+The position is stopped out if:
+
+$$
+P_t > S_t^{short}
+$$
+
+The stop conditions are evaluated every 30 minutes during regular
+trading hours, beginning at 10:00 AM ET and excluding market close.
+
+Stops are evaluated using completed candle closing prices rather
+than intraperiod highs and lows. Execution occurs at the next
+one-minute candle's open, accounting for slippage.
+
+Any open positions will be closed by the end of day.
+
+### 2. A simple yet effective definition for a failed breakout
+
+A failed breakout happens when both conditions are true
+
+1. The position is stopped out.
+2. The realized net P&L is negative before transaction costs.
+
+The binary response variable is therefore defined as:
 
 $$
 Y_i =
@@ -20,9 +66,19 @@ Y_i =
 \end{cases}
 $$
 
-| Trade Outcome | Classification |
-|---|---|
-| Stopped out, negative P&L | Failed breakout |
-| Stopped out, positive P&L | Non-failed breakout |
-| End-of-day exit, negative P&L | Non-failed breakout |
-| End-of-day exit, positive P&L | Non-failed breakout |
+| Exit Condition | Net P&L | Failed Breakout |
+|---|---|---|
+| Stop-out | Negative | Yes |
+| Stop-out | Zero or positive | No |
+| End-of-day exit | Negative | No |
+| End-of-day exit | Zero or positive | No |
+
+
+
+
+
+
+
+
+
+
