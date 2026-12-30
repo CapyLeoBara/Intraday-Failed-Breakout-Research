@@ -23,7 +23,7 @@ One of the assumptions of the efficient market hypothesis is that information is
 first, market participants rarely makes the most rational decisions(FOMO is real). Second, the accessibility of information differs across participants. Third, the rate at which information is acted upon differs between institutional investors and retail investors. 
 
 These could be the reasons for observing the momentum effect in equity markets, where prices that move strongly in one direction often continue moving in that direction.
-The paper demonstrates this effect through an momentum strategy that generated a 16X return over 16 years.
+The paper demonstrates this effect through an momentum strategy that generated a 1985% return over 16 years.
 
 As impressive as the it already is, the strategy could be further improved by identifying false breakouts in advance and this is our goal.
 
