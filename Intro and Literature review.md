@@ -113,8 +113,6 @@ The authors of the paper tried three variations of the strategy, and by employin
 <img width="767" height="620" alt="image" src="https://github.com/user-attachments/assets/f6a0b4c9-2a27-4c0c-9e43-88eec6dd792c" />
 
 
-The issue is that not all breakout events result in sustained momentum, some breakouts could simply be noise, some breakouts could have diminishing momentum which would result in price reverting after a short time. 
-So what could explain a false breakout?
 
 
 
