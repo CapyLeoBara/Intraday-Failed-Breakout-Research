@@ -50,7 +50,7 @@ Any open positions will be closed by the end of day.
 
 ### 2. A simple yet effective definition for a failed breakout
 
-A failed breakout happens when both conditions are true
+We define a failed breakout when both conditions are true
 
 1. The position is stopped out.
 2. The realized net P&L is negative before transaction costs.
