@@ -213,6 +213,5 @@ where:
 - $\beta$ denotes the vector of regression coefficients.
 - $\lambda$ denotes the regularization strength.
 
-The L2 penalty discourages excessively large regression coefficients
-to reduce overfitting and improve model generalization.
-The intercept is not penalized.
+The L2 penalty controls for excessively large regression coefficients, 
+this can reduce overfitting and improve model generalization.
