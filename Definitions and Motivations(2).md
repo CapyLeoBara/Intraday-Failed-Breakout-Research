@@ -1,7 +1,8 @@
-## Definition of Predictors
+## Definition of the Predictors
 
-All predictors are constructed using information available at the
+**All predictors are constructed using information available at the
 time of the breakout signal to prevent look-ahead bias.
+They are also constructed using 1 minute candles for accuracy**.
 
 ### Notation
 
@@ -36,21 +37,18 @@ LB_t, & d=-1
 $$
 
 ### 1. Breakout Strength
-
-Breakout strength measures how far the closing price has exceeded
-the relevant noise boundary at the time of the breakout.
+**Breakout strength measures how far the closing price has exceeded the relevant noise boundary at the time of the breakout**
 
 $$
 BS_t = \frac{d(P_t-B_t)}{ATR_{14}}
 $$
 
-Normalizing by ATR makes the predictor comparable across different
-assets and volatility regimes.
-
-A larger value indicates a greater displacement beyond the
-noise boundary.
+We normalize by ATR to make the predictor comparable across different
+volatility regimes.
 
 ### 2. Pre-Breakout Pullback Magnitude
+
+**This indicator attempts to measure the market regime we are in, i.e, Choppy market or trending market**
 
 Let the direction-adjusted price path over the previous $n$ minutes be:
 
@@ -75,15 +73,12 @@ PB_t^{(n)} =
 \min_{t-n \leq j \leq t} P_j}
 $$
 
-Our primary lookback window is $n=30$ minutes.
-
-A larger value indicates a larger countertrend movement relative
-to the total range of the price path preceding the breakout.
+Our lookback window is $n=30$ minutes.
 
 ### 3. Directional Body Ratio
 
-The directional body ratio measures the proportion of total
-candle body magnitude aligned with the breakout direction.
+**The directional body ratio measures the proportion of total
+candle body magnitude aligned with the breakout direction, it is a measure the "agreement" between buyers and sellers**
 
 Define the direction-adjusted candle body as:
 
@@ -107,14 +102,10 @@ The predictor takes values between 0 and 1:
 - 0.5: Directional and counterdirectional body magnitudes are equal.
 - 1: All candle body movement agrees with the breakout direction.
 
-Both linear and quadratic terms are considered to account for
-potential nonlinear relationships between momentum and breakout
-failure probability.
-
 ### 4. Directional Price Efficiency
 
-Directional price efficiency measures how directly the price
-moves in the breakout direction.
+**Directional price efficiency measures how directly the price
+moves in the breakout direction**.
 
 $$
 DE_t^{(n)} =
@@ -130,22 +121,9 @@ The predictor takes values between -1 and 1:
 - 0: No net directional displacement.
 - 1: Perfectly directional movement towards the breakout.
 
-Unlike the directional body ratio, this predictor uses
-close-to-close price movements rather than individual candle bodies.
+### 5. Pre-Breakout Price Velocity
 
-### 5. Initial Stop Distance
-
-Initial stop distance measures the distance between the breakout
-signal price and the dynamic stop level, normalized by ATR.
-
-$$
-SD_t = \frac{d(P_t-S_t)}{ATR_{14}}
-$$
-
-This predictor measures the initial distance available before
-the stop-out condition is satisfied.
-
-### 6. Pre-Breakout Price Velocity
+**As its name suggests, we are trying to measure the speed at which price moves in the breakout direction prior to the breakout**.
 
 To estimate the underlying momentum of the price path, we fit
 a quadratic polynomial to direction-adjusted and normalized prices.
@@ -189,8 +167,8 @@ while negative velocity indicates movement against it.
 
 ### 7. Control Variables
 
-The following control variables are included to account for
-structural differences between trades.
+**We include control variables to account for
+structural differences between trades. In particular, we don't want the failure rate to be influenced by the following factors:**
 
 | Variable | Definition |
 |---|---|
@@ -199,8 +177,8 @@ structural differences between trades.
 | Remaining Stop Opportunities | Number of scheduled stop evaluations remaining before market close |
 
 ### Model Specifications
-
-All models include the control variables defined above.
+**We fit these models to isolate the effects of each predictor
+All models include the control variables defined above**.
 
 | Model | Additional Predictors |
 |---|---|
@@ -209,29 +187,32 @@ All models include the control variables defined above.
 | M2 | Breakout Strength, Pullback Magnitude |
 | M3 | Breakout Strength, Directional Body Ratio, Quadratic Directional Body Ratio |
 | M4 | Breakout Strength, Directional Price Efficiency |
-| M5 | Breakout Strength, Pullback Magnitude, Initial Stop Distance, Quadratic Initial Stop Distance |
-| M6 | M5 predictors and Pre-Breakout Price Velocity |
+| M5 | M4 predictors and Pre-Breakout Price Velocity |
 
-### Predictor Preprocessing
-
-Continuous predictors are winsorized at the 1st and 99th
-percentiles of the training distribution and standardized.
+All models are fitted using L2-regularized logistic regression to
+estimate the conditional probability of breakout failure.
 
 $$
-X_j^*=\frac{X_j-\mu_j}{\sigma_j}
-$$
-
-Quadratic terms are constructed from standardized predictors
-and are independently standardized.
-
-All preprocessing parameters are estimated exclusively from the
-training data.
-
-Models are fitted using L2-regularized logistic regression to
-estimate the conditional probability of breakout failure:
-
-$$
-P(Y_i=1\mid X_i)
-=
+P(Y_i=1\mid X_i)=
 \frac{1}{1+\exp(-(\beta_0+X_i^\top\beta))}
 $$
+
+The model parameters are estimated by minimizing the penalized
+negative log-likelihood:
+
+$$
+(\hat{\beta}_0,\hat{\beta}) = \arg\min_{\beta_0,\beta}\left[-\sum_{i=1}^{N}\left(Y_i\log p_i+(1-Y_i)\log(1-p_i)\right)+\frac{\lambda}{2}\sum_{j=1}^{p}\beta_j^2\right]
+$$
+
+where:
+
+- $N$ denotes the number of training observations.
+- $p$ denotes the number of predictors, including control variables.
+- $p_i$ denotes the predicted probability of breakout failure.
+- $\beta_0$ denotes the intercept.
+- $\beta$ denotes the vector of regression coefficients.
+- $\lambda$ denotes the regularization strength.
+
+The L2 penalty discourages excessively large regression coefficients
+to reduce overfitting and improve model generalization.
+The intercept is not penalized.
